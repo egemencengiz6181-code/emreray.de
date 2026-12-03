@@ -27,10 +27,6 @@
     $$('a', menu).forEach((a) => a.addEventListener('click', () => set(false)));
   }
 
-  /* remember language choice for the root redirect */
-  $$('.lang a[hreflang], .nf__langs a[hreflang]').forEach((a) =>
-    a.addEventListener('click', () => { try { localStorage.setItem('erail-lang', a.hreflang); } catch (_) {} }));
-
   /* hero video: respect reduced motion */
   const video = $('[data-hero-video]');
   if (video && reduced) { video.removeAttribute('autoplay'); video.pause(); }

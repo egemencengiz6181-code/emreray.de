@@ -4,5 +4,12 @@
   "installCommand": "",
   "buildCommand": "node src/build.mjs",
   "outputDirectory": "dist",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/de/",
+      "permanent": false
+    }
+  ]
 }

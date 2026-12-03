@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync, cpSync, rmSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { company, routes, serviceMeta, referenceMeta, t } from './content.mjs';
+import { company, routes, serviceMeta, t } from './content.mjs';
 import { imprint, privacy } from './legal.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -237,19 +237,7 @@ function home(lang) {
   </div>
 </section>
 
-<section class="numbers">
-  <div class="numbers__pattern" aria-hidden="true"></div>
-  <div class="wrap">
-    ${sectionHead(H.numbersEyebrow, H.numbersTitle, '', { light: true })}
-    <div class="numbers__grid">
-      ${H.stats.map((s) => `<div class="stat reveal">
-        <b class="stat__v">${s.prefix ? `<small>${s.prefix}</small>` : ''}<span data-count="${s.value}" data-locale="${lang}">${fmt(lang, s.value)}</span>${s.suffix ? `<small>${s.suffix}</small>` : ''}</b>
-        <span class="stat__l">${s.label}</span>
-      </div>`).join('')}
-    </div>
-    <p class="numbers__note">${C.groupNote}</p>
-  </div>
-</section>
+${dataSection(lang)}
 
 <section class="section">
   <div class="wrap">
@@ -285,20 +273,6 @@ function home(lang) {
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    ${sectionHead(H.refsEyebrow, H.refsTitle, H.refsLead)}
-    <div class="refs">
-      ${L.references.map((r, i) => `<article class="ref reveal">
-        <div class="ref__img"><img src="${img(referenceMeta[i].img)}" alt="" loading="lazy"><span class="ref__km">${referenceMeta[i].km.replace(',', lang === 'en' ? '.' : ',')}</span></div>
-        <small class="ref__tag">${r.tag}</small>
-        <h3>${r.title}</h3>
-        <p>${r.text}</p>
-      </article>`).join('')}
-    </div>
-    <p class="refs__note">${C.groupNote}</p>
-  </div>
-</section>
 ${ctaBand(lang)}`;
   return page(lang, 'home', H.title, H.description, body, { bodyClass: 'is-home' });
 }
@@ -499,7 +473,72 @@ function notFound() {
   return page('de', null, N.title, N.text, body, { noindex: true, bodyClass: 'is-solid' });
 }
 
-// Root page: sends visitors to their browser language (German by default).
+// Emreray Group figures as charts (data-viz section on the home page).
+function dataSection(lang) {
+  const L = t[lang], H = L.home, D = H.charts, C = L.common;
+  const n = (v) => fmt(lang, v);
+  const pct = (v) => (lang === 'tr' ? `%${v}` : lang === 'de' ? `${v} %` : `${v}%`);
+  const conv = 2679, hsr = 811, total = conv + hsr, p1 = 20000, p2 = 6000, share = 80, from = 1994, now = 2026;
+  const seg = (cls, val, max, label, tip) =>
+    `<span class="bar__seg ${cls}" style="--w:${((val / max) * 100).toFixed(2)}%" tabindex="0" data-tip="${label}: ${tip}" aria-label="${label}: ${tip}"></span>`;
+  const legend = (items) => `<ul class="bar__legend">${items.map(([cls, label, val]) =>
+    `<li><i class="${cls}"></i><span>${label}</span><b>${val}</b></li>`).join('')}</ul>`;
+  const ticks = (vals, max, unit) => `<div class="bar__ticks" aria-hidden="true">${vals.map((v) =>
+    `<span style="left:${(v / max) * 100}%">${n(v)}${unit}</span>`).join('')}</div>`;
+  const big = (v, unit, pre = '') => `<b class="dv__v">${pre ? `<small>${pre}</small>` : ''}<span data-count="${v}" data-locale="${lang}">${n(v)}</span><small>${unit}</small></b>`;
+  const rows = [
+    [`${D.track} – ${D.conv}`, `${n(conv)} km`], [`${D.track} – ${D.hsr}`, `${n(hsr)} km`], [D.track, `${n(total)} km`],
+    [D.share, `${D.approx} ${pct(share)}`], [`${D.prod} – ${D.plant1}`, `${n(p1)} m²`], [`${D.prod} – ${D.plant2}`, `${n(p2)} m²`],
+    [D.years, `${now - from}+ (${from}–${now})`],
+  ];
+  return `<section class="numbers">
+  <div class="numbers__pattern" aria-hidden="true"></div>
+  <div class="wrap">
+    ${sectionHead(H.numbersEyebrow, H.numbersTitle, D.lead, { light: true })}
+    <div class="dv">
+      <figure class="dv__card dv__card--wide reveal">
+        <figcaption class="dv__t">${D.track}</figcaption>
+        ${big(total, ' km')}
+        <div class="bar bar--lg" role="img" aria-label="${D.track}: ${D.conv} ${n(conv)} km, ${D.hsr} ${n(hsr)} km">
+          ${seg('c-1', conv, total, D.conv, `${n(conv)} km`)}${seg('c-2', hsr, total, D.hsr, `${n(hsr)} km`)}
+        </div>
+        ${ticks([0, 1000, 2000, 3000], total, '')}
+        ${legend([['c-1', D.conv, `${n(conv)} km · ${pct(Math.round((conv / total) * 100))}`], ['c-2', D.hsr, `${n(hsr)} km · ${pct(Math.round((hsr / total) * 100))}`]])}
+      </figure>
+      <figure class="dv__card reveal">
+        <figcaption class="dv__t">${D.share}</figcaption>
+        <b class="dv__v"><small>${D.approx}</small>${lang === 'tr' ? `<small>%</small><span data-count="${share}" data-locale="${lang}">${share}</span>` : `<span data-count="${share}" data-locale="${lang}">${share}</span><small>${lang === 'de' ? ' %' : '%'}</small>`}</b>
+        <div class="bar" role="img" aria-label="${D.share}: ${D.approx} ${pct(share)}">
+          ${seg('c-2', share, 100, 'Emreray', `${D.approx} ${pct(share)}`)}${seg('c-0', 100 - share, 100, D.shareOther, `${D.approx} ${pct(100 - share)}`)}
+        </div>
+        ${legend([['c-2', 'Emreray', pct(share)], ['c-0', D.shareOther, pct(100 - share)]])}
+      </figure>
+      <figure class="dv__card reveal">
+        <figcaption class="dv__t">${D.prod}</figcaption>
+        ${big(p1 + p2, ' m²')}
+        <div class="bar" role="img" aria-label="${D.prod}: ${D.plant1} ${n(p1)} m², ${D.plant2} ${n(p2)} m²">
+          ${seg('c-1', p1, p1 + p2, D.plant1, `${n(p1)} m²`)}${seg('c-3', p2, p1 + p2, D.plant2, `${n(p2)} m²`)}
+        </div>
+        ${legend([['c-1', D.plant1, `${n(p1)} m²`], ['c-3', D.plant2, `${n(p2)} m²`]])}
+      </figure>
+      <figure class="dv__card reveal">
+        <figcaption class="dv__t">${D.years}</figcaption>
+        ${big(now - from, '', '')}
+        <div class="years" role="img" aria-label="${D.since} – ${D.now}">
+          <span class="years__line"></span>
+          <span class="years__pt years__pt--a"></span><span class="years__pt years__pt--b"></span>
+        </div>
+        <div class="years__lbl"><span>${from}<small>${D.since}</small></span><span>${now}<small>${D.now}</small></span></div>
+      </figure>
+    </div>
+    <table class="sr-only"><caption>${D.table}</caption><thead><tr><th>${D.colItem}</th><th>${D.colValue}</th></tr></thead>
+      <tbody>${rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>
+    <p class="numbers__note">${C.groupNote}</p>
+  </div>
+</section>`;
+}
+
+// Root page: always German. (Vercel also redirects / → /de/ server-side.)
 function rootRedirect() {
   return `<!doctype html>
 <html lang="de">
@@ -507,19 +546,13 @@ function rootRedirect() {
 <meta charset="utf-8">
 <title>E-RAIL – Tochterunternehmen von Emreray</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(l, 'home')}">`).join('\n')}
-<link rel="alternate" hreflang="x-default" href="${abs('de', 'home')}">
+<meta http-equiv="refresh" content="0; url=/de/">
 <link rel="canonical" href="${abs('de', 'home')}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script>
-(function(){var s=null;try{s=localStorage.getItem('erail-lang')}catch(e){}
-var n=(navigator.languages&&navigator.languages[0]||navigator.language||'de').slice(0,2).toLowerCase();
-var l=s||(['de','en','tr'].indexOf(n)>-1?n:'de');location.replace('/'+l+'/');})();
-</script>
-<noscript><meta http-equiv="refresh" content="0; url=/de/"></noscript>
+<script>location.replace('/de/');</script>
 <style>body{margin:0;background:#063D52}</style>
 </head>
-<body><p style="font-family:sans-serif;color:#fff;padding:2rem"><a style="color:#fff" href="/de/">Deutsch</a> · <a style="color:#fff" href="/en/">English</a> · <a style="color:#fff" href="/tr/">Türkçe</a></p></body>
+<body><p style="font-family:sans-serif;color:#fff;padding:2rem"><a style="color:#fff" href="/de/">E-RAIL</a></p></body>
 </html>`;
 }
 

@@ -55,13 +55,6 @@ export const serviceMeta = [
   { id: 'maintenance', img: 'maintenance-machine', alt2: 'substation' },
 ];
 
-export const referenceMeta = [
-  { img: 'hsr-line', km: '414 km' },
-  { img: 'catenary-portal', km: '237 km' },
-  { img: 'lrt-line', km: '32 km' },
-  { img: 'tram-nostalgic', km: '3,2 km' },
-];
-
 // ── Texts ─────────────────────────────────────────────────────────────────
 export const t = {
   // ════════════════════════════════════ DEUTSCH ════════════════════════════
@@ -78,7 +71,7 @@ export const t = {
     },
     common: {
       more: 'Mehr erfahren', allServices: 'Alle Leistungen', aboutLink: 'Über E-RAIL', contactLink: 'Kontakt aufnehmen',
-      phone: 'Telefon', email: 'E-Mail', scope: 'Leistungsumfang', groupNote: 'Kennzahlen und Referenzen der Emreray-Gruppe',
+      phone: 'Telefon', email: 'E-Mail', scope: 'Leistungsumfang', groupNote: 'Kennzahlen der Emreray-Gruppe',
       years: 'Jahre Erfahrung',
     },
     cta: {
@@ -103,19 +96,18 @@ export const t = {
       badge: 'Jahre Emreray-Erfahrung',
       numbersEyebrow: 'Emreray-Erfahrung in Zahlen',
       numbersTitle: 'Eine Bilanz, auf die Sie bauen können.',
-      stats: [
-        { value: 2679, suffix: ' km', label: 'Elektrifizierte konventionelle Strecke' },
-        { value: 811, suffix: ' km', label: 'Elektrifizierte Hochgeschwindigkeitsstrecke' },
-        { value: 80, prefix: 'ca. ', suffix: ' %', label: 'Marktanteil bei Elektrifizierungsbauarbeiten in der Türkei' },
-        { value: 26000, suffix: ' m²', label: 'Eigene Produktionsfläche in zwei Werken' },
-      ],
+      charts: {
+        lead: 'Was die Emreray-Gruppe seit 1994 gebaut hat – die Basis, auf der E-RAIL in Deutschland arbeitet.',
+        track: 'Elektrifizierte Bahnstrecke', conv: 'Konventionell', hsr: 'Hochgeschwindigkeit',
+        share: 'Marktanteil im Elektrifizierungsbau der Türkei', shareOther: 'Übrige Anbieter', approx: 'ca.',
+        prod: 'Eigene Produktionsfläche', plant1: 'Werk 1', plant2: 'Werk 2',
+        years: 'Jahre Erfahrung', since: 'Emreray seit 1994', now: 'E-RAIL 2026',
+        table: 'Kennzahlen als Tabelle', colItem: 'Kennzahl', colValue: 'Wert',
+      },
       servicesEyebrow: 'Leistungen',
       servicesTitle: 'Alles, was eine Strecke braucht – aus einer Hand.',
       valuesEyebrow: 'Warum E-RAIL',
       valuesTitle: 'Fünf Werte, die jede Baustelle prägen.',
-      refsEyebrow: 'Referenzen',
-      refsTitle: 'Erfahrung, die auf der Strecke liegt.',
-      refsLead: 'Eine Auswahl von Projekten der Emreray-Gruppe – von der Hochgeschwindigkeitsstrecke bis zur historischen Straßenbahn.',
     },
     services: [
       {
@@ -167,12 +159,6 @@ export const t = {
       { title: 'Vorwärts', text: 'Getreu dem Emreray-Motto „Go ahead“ suchen wir die bessere Lösung.' },
       { title: 'Partnerschaftlich', text: 'Wir arbeiten als ein Team mit Auftraggebern, Betreibern und Partnern.' },
       { title: 'Verantwortungsvoll', text: 'Sicherheit zuerst. Wir schützen Menschen, Umwelt und Infrastruktur.' },
-    ],
-    references: [
-      { title: 'HGV-Strecke Ankara–İstanbul, 1. Phase', tag: 'Signaltechnik · SCADA · Telekommunikation', text: 'Tiefbau, Montage und Prüfung von Signal-, SCADA- und Telekommunikationsanlagen, zweigleisig.' },
-      { title: 'İzmir Alsancak–Cumaovası, Basmane–Aliağa', tag: 'Elektrifizierung', text: 'Oberleitung, SCADA und Bahnstrom inklusive zwei Unterwerken 154/27,5 kV.' },
-      { title: 'Stadtbahn Antalya, 1. Phase', tag: 'Stadtbahn', text: 'Traktionsenergie, Fahrleitung, SCADA sowie Verkehrs- und Knotenpunktsteuerung, zweigleisig.' },
-      { title: 'Historische Straßenbahn Kadıköy–Moda', tag: 'Fahrleitung', text: 'Fahrleitungsanlage für die Nostalgie-Straßenbahn in İstanbul.' },
     ],
     servicesPage: {
       title: 'Leistungen – Gleisbau, Oberleitung, LST & Telekommunikation | E-RAIL',
@@ -271,7 +257,7 @@ export const t = {
     },
     common: {
       more: 'Learn more', allServices: 'All services', aboutLink: 'About E-RAIL', contactLink: 'Get in touch',
-      phone: 'Phone', email: 'Email', scope: 'Scope of work', groupNote: 'Figures and references of the Emreray Group',
+      phone: 'Phone', email: 'Email', scope: 'Scope of work', groupNote: 'Figures of the Emreray Group',
       years: 'years of experience',
     },
     cta: {
@@ -296,19 +282,18 @@ export const t = {
       badge: 'years of Emreray experience',
       numbersEyebrow: 'Emreray experience in numbers',
       numbersTitle: 'A track record you can build on.',
-      stats: [
-        { value: 2679, suffix: ' km', label: 'Conventional line electrified' },
-        { value: 811, suffix: ' km', label: 'High-speed line electrified' },
-        { value: 80, prefix: 'approx. ', suffix: '%', label: 'Market share in electrification works in Türkiye' },
-        { value: 26000, suffix: ' m²', label: 'Own production space in two factories' },
-      ],
+      charts: {
+        lead: 'What the Emreray Group has built since 1994 – the foundation E-RAIL works from in Germany.',
+        track: 'Electrified railway line', conv: 'Conventional', hsr: 'High-speed',
+        share: 'Share of electrification works in Türkiye', shareOther: 'Other contractors', approx: 'approx.',
+        prod: 'In-house production area', plant1: 'Plant 1', plant2: 'Plant 2',
+        years: 'Years of experience', since: 'Emreray since 1994', now: 'E-RAIL 2026',
+        table: 'Figures as a table', colItem: 'Figure', colValue: 'Value',
+      },
       servicesEyebrow: 'Services',
       servicesTitle: 'Everything a line needs – from one partner.',
       valuesEyebrow: 'Why E-RAIL',
       valuesTitle: 'Five values that shape every site.',
-      refsEyebrow: 'References',
-      refsTitle: 'Experience you can see on the network.',
-      refsLead: 'A selection of Emreray Group projects – from high-speed lines to a heritage tram.',
     },
     services: [
       {
@@ -360,12 +345,6 @@ export const t = {
       { title: 'Forward-moving', text: 'True to the Emreray spirit of “Go ahead”, we look for the better solution.' },
       { title: 'Collaborative', text: 'We work as one team with clients, operators and partners.' },
       { title: 'Responsible', text: 'Safety first, always. We protect people, the environment and infrastructure.' },
-    ],
-    references: [
-      { title: 'Ankara–İstanbul High-Speed Line, Phase 1', tag: 'Signalling · SCADA · Telecom', text: 'Civil works, installation and testing of signalling, SCADA and telecom systems, double track.' },
-      { title: 'İzmir Alsancak–Cumaovası, Basmane–Aliağa', tag: 'Electrification', text: 'Catenary, SCADA and traction power including two 154/27.5 kV substations.' },
-      { title: 'Antalya Light Rail, Phase 1', tag: 'Light rail', text: 'Traction power, catenary, SCADA and traffic and junction control, double track.' },
-      { title: 'Kadıköy–Moda Heritage Tram', tag: 'Overhead line', text: 'Overhead catenary system for the heritage tram in İstanbul.' },
     ],
     servicesPage: {
       title: 'Services – Track, Overhead Line, Signalling & Telecom | E-RAIL',
@@ -460,7 +439,7 @@ export const t = {
     },
     common: {
       more: 'Detaylı bilgi', allServices: 'Tüm hizmetler', aboutLink: 'E-RAIL hakkında', contactLink: 'İletişime geçin',
-      phone: 'Telefon', email: 'E-posta', scope: 'Hizmet kapsamı', groupNote: 'Emreray Grubu’na ait rakamlar ve referanslar',
+      phone: 'Telefon', email: 'E-posta', scope: 'Hizmet kapsamı', groupNote: 'Emreray Grubu’na ait rakamlar',
       years: 'yıllık deneyim',
     },
     cta: {
@@ -485,19 +464,18 @@ export const t = {
       badge: 'yıllık Emreray deneyimi',
       numbersEyebrow: 'Rakamlarla Emreray deneyimi',
       numbersTitle: 'Üzerine inşa edebileceğiniz bir geçmiş.',
-      stats: [
-        { value: 2679, suffix: ' km', label: 'Konvansiyonel hat elektrifikasyonu' },
-        { value: 811, suffix: ' km', label: 'Yüksek hızlı tren hattı elektrifikasyonu' },
-        { value: 80, prefix: '%', label: 'Türkiye’de elektrifikasyon inşaat işlerinde pazar payı (yaklaşık)' },
-        { value: 26000, suffix: ' m²', label: 'İki fabrikada kapalı üretim alanı' },
-      ],
+      charts: {
+        lead: 'Emreray Grubu’nun 1994’ten bu yana inşa ettikleri – E-RAIL’in Almanya’daki çalışmalarının temeli.',
+        track: 'Elektrifiye edilen demiryolu hattı', conv: 'Konvansiyonel', hsr: 'Yüksek hızlı',
+        share: 'Türkiye elektrifikasyon inşaatında pazar payı', shareOther: 'Diğer firmalar', approx: 'yaklaşık',
+        prod: 'Kendi üretim alanı', plant1: 'Fabrika 1', plant2: 'Fabrika 2',
+        years: 'Yıllık deneyim', since: '1994’ten beri Emreray', now: 'E-RAIL 2026',
+        table: 'Rakamlar tablo olarak', colItem: 'Gösterge', colValue: 'Değer',
+      },
       servicesEyebrow: 'Hizmetler',
       servicesTitle: 'Bir hattın ihtiyacı olan her şey – tek elden.',
       valuesEyebrow: 'Neden E-RAIL',
       valuesTitle: 'Her şantiyeye yön veren beş değer.',
-      refsEyebrow: 'Referanslar',
-      refsTitle: 'Rayların üzerinde duran deneyim.',
-      refsLead: 'Emreray Grubu projelerinden bir seçki – yüksek hızlı tren hatlarından nostaljik tramvaya.',
     },
     services: [
       {
@@ -549,12 +527,6 @@ export const t = {
       { title: 'İleri Görüşlü', text: 'Emreray’ın “Go ahead” ruhuyla daima daha iyi çözümü ararız.' },
       { title: 'İş Birlikçi', text: 'İşverenler, işletmeciler ve paydaşlarla tek bir ekip olarak çalışırız.' },
       { title: 'Sorumlu', text: 'Önce güvenlik. İnsanı, çevreyi ve bize emanet edilen altyapıyı koruruz.' },
-    ],
-    references: [
-      { title: 'Ankara–İstanbul YHT, 1. Aşama', tag: 'Sinyalizasyon · SCADA · Telekom', text: 'Sinyalizasyon, SCADA ve telekomünikasyon sistemlerinin inşaat, montaj ve testleri, çift hat.' },
-      { title: 'İzmir Alsancak–Cumaovası, Basmane–Aliağa', tag: 'Elektrifikasyon', text: 'Katener, SCADA ve cer gücü; iki adet 154/27,5 kV trafo merkezi dahil.' },
-      { title: 'Antalya Hafif Raylı Sistem, 1. Aşama', tag: 'Hafif raylı', text: 'Cer gücü, katener, SCADA ile trafik ve kavşak kontrol sistemleri, çift hat.' },
-      { title: 'Kadıköy–Moda Nostaljik Tramvayı', tag: 'Katener', text: 'İstanbul’daki nostaljik tramvay hattının havai hat katener sistemi.' },
     ],
     servicesPage: {
       title: 'Hizmetler – Hat Yapımı, Katener, Sinyalizasyon ve Telekom | E-RAIL',
